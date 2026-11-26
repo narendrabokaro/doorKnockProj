@@ -18,7 +18,7 @@
 
 #include <ESP8266WiFi.h>
 #include <WiFiClientSecure.h>
-#include "secrets.h"
+#include <secrets.h>
 
 // Hardware Pin Definitions
 const int LIMIT_PIN       = D6;          // GPIO 12 on Wemos D1 Mini (Primary/Priority)
