@@ -18,14 +18,7 @@
 
 #include <ESP8266WiFi.h>
 #include <WiFiClientSecure.h>
-
-// ================= USER CONFIGURATION =================
-const char* ssid     = "TP-LINK_91BB";
-const char* password = "84676597";
-
-const char* botToken = "8785748539:AAFNpVk93P8IAzwFZrR1ZfodrOyk6ORLaXU";
-const char* chatID   = "8980018730";
-// ======================================================
+#include "secrets.h"
 
 // Hardware Pin Definitions
 const int LIMIT_PIN       = D6;          // GPIO 12 on Wemos D1 Mini (Primary/Priority)
@@ -74,9 +67,9 @@ DoorSystemState evaluateDoorState() {
 void connectWiFi() {
   if (WiFi.status() == WL_CONNECTED) return;
 
-  Serial.printf("\nConnecting to Wi-Fi: %s", ssid);
+  Serial.printf("\nConnecting to Wi-Fi: %s", SSID);
   WiFi.mode(WIFI_STA);
-  WiFi.begin(ssid, password);
+  WiFi.begin(SSID, PASSWORD);
 
   int attempts = 0;
   while (WiFi.status() != WL_CONNECTED && attempts < 30) {
@@ -125,7 +118,7 @@ bool sendTelegramAlert(const String& message) {
     }
   }
 
-  String url = "/bot" + String(botToken) + "/sendMessage?chat_id=" + String(chatID) + "&text=" + encodedMsg;
+  String url = "/bot" + String(BOT_TOKEN) + "/sendMessage?chat_id=" + String(CHAT_ID) + "&text=" + encodedMsg;
   client.print(String("GET ") + url + " HTTP/1.1\r\n" +
                "Host: api.telegram.org\r\n" +
                "Connection: close\r\n\r\n");
